@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>拖延症急救包 · 500 句鎖屏解藥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@400;700&family=Patrick+Hand&family=Architects+Daughter&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Liu+Jian+Mao+Cao&family=Zhi+Mang+Xing&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1A1814;
+    --bg-soft:#252119;
+    --bg-card:#2D2820;
+    --cream:#F5F1EA;
+    --ink:#16140F;
+    --muted:#8B8475;
+    --line:rgba(245,241,234,0.12);
+    --amber:#E89B3F;
+    --amber-deep:#B8531A;
+    --emerald:#9BAEA0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Geist',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(232,155,63,0.08), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(184,83,26,0.06), transparent 40%);
+  }
+  .grain::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.05;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:540px;margin:0 auto;padding:24px 18px 100px;position:relative;z-index:2}
+
+  /* Header */
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .brand{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-0.01em}
+  .brand em{font-style:italic;color:var(--amber)}
+  .meta{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:0.16em;color:var(--muted);text-transform:uppercase}
+
+  /* Hero */
+  .hero{margin-bottom:28px;text-align:center}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+  h1{font-family:'Instrument Serif',serif;font-size:44px;line-height:1;letter-spacing:-0.02em;margin-bottom:14px;font-weight:400}
+  h1 em{font-style:italic;color:var(--amber)}
+  .slogan{
+    font-family:'Noto Serif TC',serif;
+    font-size:15px;color:var(--muted);
+    line-height:1.7;font-weight:400;
+    max-width:380px;margin:0 auto;
+  }
+  .slogan strong{color:var(--cream);font-weight:500}
+
+  /* Phone Preview */
+  .preview-wrap{display:flex;justify-content:center;margin:28px 0 32px}
+  .phone-frame{
+    width:264px;height:548px;
+    background:#000;border-radius:42px;padding:8px;
+    position:relative;
+    box-shadow:0 24px 64px rgba(0,0,0,0.6), 0 0 0 2px rgba(245,241,234,0.08);
+  }
+  .phone-frame::before{
+    content:"";position:absolute;
+    top:18px;left:50%;transform:translateX(-50%);
+    width:88px;height:24px;background:#000;border-radius:14px;z-index:3;
+  }
+  .phone-screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative}
+  #wallpaperCanvas{width:100%;height:100%;display:block}
+  .phone-time{
+    position:absolute;top:54px;left:0;right:0;text-align:center;
+    color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    pointer-events:none;z-index:2;
+    text-shadow:0 2px 8px rgba(0,0,0,0.3);
+  }
+  .phone-time .time-large{font-size:60px;font-weight:200;letter-spacing:-2px;line-height:1}
+  .phone-time .time-date{font-size:13px;font-weight:500;margin-bottom:6px;opacity:0.9}
+
+  /* Mode toggle */
+  .mode-toggle{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+    background:var(--bg-soft);
+    padding:6px;border-radius:14px;border:1px solid var(--line);
+    margin-bottom:18px;
+  }
+  .mode-btn{
+    padding:14px 6px;border:none;background:transparent;
+    color:var(--cream);font-family:'Noto Serif TC',serif;
+    font-size:13px;font-weight:500;cursor:pointer;
+    border-radius:10px;transition:all .2s;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .mode-btn:active{transform:scale(0.97)}
+  .mode-btn.active{background:var(--amber);color:var(--bg)}
+  .mode-emoji{font-size:16px}
+
+  /* Card */
+  .card{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;margin-bottom:14px;
+  }
+  .card-label{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Geist Mono',monospace;font-size:10px;
+    letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--amber);margin-bottom:14px;
+  }
+
+  /* Bandage mode (self) */
+  .bandage-prompt{
+    text-align:center;margin-bottom:14px;
+    padding:14px 12px;
+    background:rgba(232,155,63,0.06);
+    border:1px solid rgba(232,155,63,0.15);
+    border-radius:10px;
+  }
+  .bandage-prompt .quote-mark{
+    font-family:'Instrument Serif',serif;font-size:32px;
+    color:var(--amber);line-height:0.5;display:block;margin-bottom:4px;
+  }
+  .bandage-prompt p{
+    font-family:'Noto Serif TC',serif;
+    font-size:13px;color:var(--cream);line-height:1.6;
+  }
+  .bandage-prompt p strong{color:var(--amber);font-weight:500}
+
+  textarea.note-text{
+    width:100%;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;color:var(--cream);
+    font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.5;
+    resize:none;min-height:90px;
+  }
+  textarea.note-text:focus{outline:none;border-color:var(--amber)}
+  .char-count{
+    text-align:right;
+    font-family:'Geist Mono',monospace;font-size:10px;
+    color:var(--muted);margin-top:6px;
+  }
+
+  /* Prescription mode */
+  .symptom-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  }
+  .symptom-btn{
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:14px 10px;cursor:pointer;
+    color:var(--cream);text-align:left;
+    transition:all .15s;
+    display:flex;align-items:center;gap:8px;
+    font-family:'Noto Serif TC',serif;font-size:13px;
+  }
+  .symptom-btn:active{transform:scale(0.96)}
+  .symptom-btn.active{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+  .symptom-btn .s-emoji{font-size:18px;flex-shrink:0}
+
+  .quote-display{
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:24px 20px;margin-top:14px;
+    min-height:160px;display:flex;flex-direction:column;
+    justify-content:center;
+  }
+  .quote-num{
+    font-family:'Instrument Serif',serif;font-size:36px;
+    color:var(--amber);line-height:1;margin-bottom:14px;
+    font-style:italic;
+  }
+  .quote-text{
+    font-family:'Noto Serif TC',serif;font-size:17px;
+    line-height:1.6;color:var(--cream);
+    font-weight:500;margin-bottom:12px;
+  }
+  .quote-author{
+    font-family:'Noto Serif TC',serif;font-size:12px;
+    color:var(--muted);font-weight:400;
+  }
+  .quote-actions{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;
+  }
+  .quote-action-btn{
+    padding:12px;background:var(--bg);border:1px solid var(--line);
+    border-radius:8px;color:var(--cream);
+    font-family:'Geist Mono',monospace;font-size:11px;
+    letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;
+    transition:all .15s;
+  }
+  .quote-action-btn:active{transform:scale(0.96)}
+  .quote-action-btn.primary{background:var(--amber);color:var(--bg);border-color:var(--amber);font-weight:600}
+
+  .empty-state{
+    text-align:center;padding:30px 20px;color:var(--muted);
+    font-family:'Noto Serif TC',serif;font-size:14px;line-height:1.7;
+  }
+
+  /* Color & font swatches */
+  .swatch-row{display:flex;gap:10px;flex-wrap:wrap}
+  .swatch{
+    width:42px;height:42px;border-radius:8px;cursor:pointer;
+    border:2px solid transparent;transition:all .15s;
+  }
+  .swatch.active{border-color:var(--cream);transform:scale(1.06)}
+  .swatch:active{transform:scale(0.94)}
+
+  .font-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .font-btn{
+    background:var(--bg);border:1px solid var(--line);
+    padding:12px 8px;border-radius:8px;cursor:pointer;
+    color:var(--cream);text-align:center;transition:all .15s;
+  }
+  .font-btn-name{font-size:9px;font-family:'Geist Mono',monospace;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px}
+  .font-btn-sample{font-size:18px;line-height:1}
+  .font-btn.active{border-color:var(--amber);background:rgba(232,155,63,0.08)}
+  .font-btn.active .font-btn-name{color:var(--amber)}
+
+  .bg-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .bg-btn{
+    background:var(--bg);border:1px solid var(--line);
+    padding:12px;border-radius:8px;cursor:pointer;
+    color:var(--cream);text-align:center;
+    font-size:12px;font-family:'Noto Serif TC',serif;
+    transition:all .15s;
+  }
+  .bg-btn.active{border-color:var(--amber);background:rgba(232,155,63,0.08);color:var(--amber)}
+
+  /* Download button */
+  .download-card{
+    margin-top:18px;
+    background:linear-gradient(135deg, var(--amber), var(--amber-deep));
+    border-radius:14px;padding:20px;text-align:center;
+  }
+  .download-btn{
+    width:100%;background:var(--bg);color:var(--cream);
+    border:none;border-radius:10px;padding:18px;
+    font-family:'Geist Mono',monospace;font-size:13px;font-weight:500;
+    letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+    transition:transform .15s;
+  }
+  .download-btn:active{transform:scale(0.97)}
+  .download-hint{
+    font-family:'Geist Mono',monospace;font-size:10px;
+    color:rgba(26,24,20,0.7);margin-top:10px;letter-spacing:0.08em;text-transform:uppercase;
+  }
+
+  /* AI buttons */
+  .ai-card{
+    margin-top:18px;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:14px;padding:20px;
+  }
+  .ai-card-title{
+    font-family:'Noto Serif TC',serif;font-size:14px;
+    color:var(--cream);margin-bottom:4px;font-weight:500;
+  }
+  .ai-card-sub{
+    font-family:'Geist Mono',monospace;font-size:10px;
+    color:var(--muted);letter-spacing:0.08em;
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  .ai-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ai-btn{
+    background:var(--bg);border:1px solid var(--line);
+    padding:14px 8px;border-radius:8px;cursor:pointer;
+    color:var(--cream);text-align:center;text-decoration:none;
+    font-family:'Geist',sans-serif;font-size:13px;font-weight:500;
+    transition:all .15s;display:block;
+  }
+  .ai-btn:active{transform:scale(0.96)}
+  .ai-btn:hover{border-color:var(--amber);background:rgba(232,155,63,0.08);color:var(--amber)}
+
+  /* Tutorial */
+  .tutorial{
+    margin-top:18px;background:var(--bg-soft);
+    border:1px solid var(--line);border-radius:14px;padding:20px;
+  }
+  .tutorial h3{
+    font-family:'Instrument Serif',serif;font-size:18px;font-weight:400;
+    margin-bottom:12px;
+  }
+  .tutorial h3 em{font-style:italic;color:var(--amber)}
+  .tut-section{margin-bottom:14px}
+  .tut-section:last-child{margin-bottom:0}
+  .tut-platform{
+    font-family:'Geist Mono',monospace;font-size:10px;
+    letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--amber);margin-bottom:6px;
+  }
+  .tut-steps{
+    font-family:'Noto Serif TC',serif;
+    font-size:13px;color:var(--cream);line-height:1.7;
+    padding-left:16px;
+  }
+  .tut-steps li{padding:2px 0}
+
+  .footer{
+    margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+    font-family:'Geist Mono',monospace;font-size:9px;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+    background:var(--cream);color:var(--bg);
+    padding:14px 22px;border-radius:30px;
+    font-family:'Noto Serif TC',serif;font-size:13px;font-weight:500;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s, transform .3s;z-index:50;
+    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+  @media(min-width:600px){
+    .wrap{max-width:600px;padding:32px 24px 100px}
+    h1{font-size:54px}
+  }
+</style>
+</head>
+<body class="grain">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">琥珀<em>軍火庫</em></div>
+    <div class="meta">急救包 · v1.0</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">PROCRASTINATION FIRST AID KIT</div>
+    <h1>拖延症<em>急救包</em></h1>
+    <p class="slogan">
+      <strong>廢是常態。</strong><br>
+      今天只是選一件事不廢就好。<br>
+      <span style="font-size:11px;font-family:'Geist Mono',monospace;letter-spacing:0.1em;color:var(--muted)">500 句鎖屏解藥｜ANY MOMENT YOU UNLOCK</span>
+    </p>
+  </div>
+
+  <!-- Phone Preview -->
+  <div class="preview-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <canvas id="wallpaperCanvas" width="540" height="1170"></canvas>
+        <div class="phone-time">
+          <div class="time-date" id="phoneDate">星期一 · 5月4日</div>
+          <div class="time-large" id="phoneTime">9:41</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode Toggle -->
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="modeBandage" onclick="setMode('bandage')">
+      <span class="mode-emoji">🙌</span>自己包紮
+    </button>
+    <button class="mode-btn" id="modePrescription" onclick="setMode('prescription')">
+      <span class="mode-emoji">💊</span>處方箋
+    </button>
+    <button class="mode-btn" id="modeDirector" onclick="setMode('director')">
+      <span class="mode-emoji">🌿</span>院長的話
+    </button>
+  </div>
+
+  <!-- Bandage Mode -->
+  <div id="bandagePanel">
+    <div class="card">
+      <div class="card-label">☠️ 垂死掙扎清單</div>
+      <div class="bandage-prompt">
+        <p>不寫不會死，<br><strong>但寫了比較像活著。</strong></p>
+      </div>
+      <textarea class="note-text" id="noteText"
+        placeholder="我不是廢，只是還沒想到要寫什麼而已⋯⋯"
+        oninput="updateText()"
+        maxlength="120"></textarea>
+      <div class="char-count" id="charCount">0 / 120</div>
+    </div>
+  </div>
+
+  <!-- Prescription Mode -->
+  <div id="prescriptionPanel" style="display:none">
+    <div class="card">
+      <div class="card-label">🩺 你現在最需要哪一種解藥？</div>
+      <div class="symptom-grid" id="symptomGrid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+    <div class="card" id="quoteCard" style="display:none">
+      <div class="card-label">💊 處方</div>
+      <div class="quote-display" id="quoteDisplay">
+        <div class="empty-state">先選一個症狀，<br>系統會抽一句給你。</div>
+      </div>
+      <div class="quote-actions" id="quoteActions" style="display:none">
+        <button class="quote-action-btn" onclick="randomQuote()">↻ 換一句</button>
+        <button class="quote-action-btn primary" onclick="applyQuote()">套用 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Director's Words Mode -->
+  <div id="directorPanel" style="display:none">
+    <div class="card">
+      <div class="card-label">🌿 院長今天想跟你說</div>
+      <div class="bandage-prompt">
+        <p>院長有 50 句話想對你說。<br><strong>每次都不一樣。</strong></p>
+      </div>
+      <div class="quote-display" id="directorDisplay" style="margin-top:14px">
+        <div class="empty-state">點下面的按鈕，<br>抽一句院長的話。</div>
+      </div>
+      <div class="quote-actions">
+        <button class="quote-action-btn" onclick="randomDirector()">↻ 抽一句</button>
+        <button class="quote-action-btn primary" onclick="applyDirector()">套用 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color -->
+  <div class="card">
+    <div class="card-label">🎨 便利貼顏色</div>
+    <div class="swatch-row" id="colorSwatches"></div>
+  </div>
+
+  <!-- Font -->
+  <div class="card">
+    <div class="card-label">✏️ 字體</div>
+    <div class="font-row" id="fontButtons"></div>
+  </div>
+
+  <!-- Background -->
+  <div class="card">
+    <div class="card-label">🖼 背景顏色</div>
+    <div class="bg-row" id="bgButtons"></div>
+  </div>
+
+  <!-- Download -->
+  <div class="download-card">
+    <button class="download-btn" id="downloadBtn" onclick="downloadWallpaper()">↓ 下載桌布</button>
+    <div class="download-hint">設成鎖屏，整天被救</div>
+  </div>
+
+  <!-- AI Buttons -->
+  <div class="ai-card">
+    <div class="ai-card-title">人生講到這</div>
+    <div class="ai-card-sub">讓 AI 接住你 · ASK ANY AI</div>
+    <div class="ai-buttons">
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="ai-btn">ChatGPT</a>
+      <a href="https://claude.ai/new" target="_blank" rel="noopener" class="ai-btn">Claude</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="ai-btn">Gemini</a>
+    </div>
+  </div>
+
+  <!-- Tutorial -->
+  <div class="tutorial">
+    <h3>怎麼設成<em>鎖屏桌布</em></h3>
+    <p style="font-family:'Noto Serif TC',serif;font-size:13px;color:var(--muted);margin-bottom:14px;font-style:italic">再廢的人都會。</p>
+    <div class="tut-section">
+      <div class="tut-platform">📱 iPhone</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:13px;color:var(--cream);line-height:1.7">照片 → 分享 → 設為背景 → 鎖屏</div>
+    </div>
+    <div class="tut-section">
+      <div class="tut-platform">🤖 Android</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:13px;color:var(--cream);line-height:1.7">相簿 → 選單 → 設為桌布 → 鎖定螢幕</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>琥珀軍火庫 · 急救包 v1.0</span>
+    <span>500 句精選 · 永遠免費更新</span>
+  </div>
+</div>
+
+<div class="toast" id="toast">已下載</div>
+
+<!-- ============ DATA ============ -->
+<script>
+const QUOTES = {
+  laze: [
+    {q:"休息不是浪費時間，是在養下一次的力氣。", a:"佚名"},
+    {q:"你不是懶，你只是累了。", a:"心理學常識"},
+    {q:"什麼都不做的一天，也是值得的一天。", a:"佚名"},
+    {q:"允許自己當廢物，是成熟的開始。", a:"佚名"},
+    {q:"睡飽了再說。", a:"村上春樹《挪威的森林》意譯"},
+    {q:"耍廢不是罪，過勞才是。", a:"佚名"},
+    {q:"今天不努力，明天還是有明天。", a:"佚名"},
+    {q:"躺著也是一種姿態。", a:"佚名"},
+    {q:"你不需要每天都很勵志。", a:"佚名"},
+    {q:"廢一天，補三天。", a:"佚名"},
+    {q:"不要對自己太嚴格，世界已經很嚴格了。", a:"佚名"},
+    {q:"放空是大腦的整理時間。", a:"神經科學常識"},
+    {q:"今天的休息，是明天的燃料。", a:"佚名"},
+    {q:"你已經夠努力了。", a:"佚名"},
+    {q:"什麼都不做，就是現在最該做的事。", a:"佚名"},
+    {q:"廢著廢著，靈感就來了。", a:"佚名"},
+    {q:"地球少你一天運轉沒問題的。", a:"佚名"},
+    {q:"想躺就躺，理直氣壯。", a:"佚名"},
+    {q:"耍廢是充電，不是漏電。", a:"佚名"},
+    {q:"你的價值不在於你做了多少。", a:"佚名"},
+    {q:"今天就放過自己吧。", a:"佚名"},
+    {q:"廢是身體在保護你。", a:"心理學常識"},
+    {q:"沒事就躺著，有事再說。", a:"佚名"},
+    {q:"不要把休息當作偷懶。", a:"佚名"},
+    {q:"暫停不等於放棄。", a:"佚名"},
+    {q:"快的反義詞不是慢，是停下來。", a:"佚名"},
+    {q:"什麼都不想，也是一種智慧。", a:"佚名"},
+    {q:"你的存在本身，已經是意義。", a:"佚名"},
+    {q:"今天的我，不必比昨天的我更好。", a:"佚名"},
+    {q:"慢一點，沒關係。", a:"佚名"},
+    {q:"放鬆才能走得遠。", a:"佚名"},
+    {q:"不必每天都是進度條。", a:"佚名"},
+    {q:"廢一下，宇宙不會塌。", a:"佚名"},
+    {q:"今天的目標:什麼都不要達成。", a:"佚名"},
+    {q:"無聊也是一種享受。", a:"佚名"},
+    {q:"你不是機器，不必 24 小時運轉。", a:"佚名"},
+    {q:"耍廢需要勇氣，因為世界都在催你。", a:"佚名"},
+    {q:"放空，是給靈魂留位子。", a:"佚名"},
+    {q:"今天不打卡，沒事的。", a:"佚名"},
+    {q:"廢著廢著，人生就過去了——這也沒什麼不好。", a:"佚名"},
+    {q:"你已經很棒了，不必再多。", a:"佚名"},
+    {q:"如果累了，就先躺下。", a:"佚名"},
+    {q:"什麼都不做的勇氣，比拼命還難。", a:"佚名"},
+    {q:"廢是奢侈品。", a:"佚名"},
+    {q:"今天先這樣，明天再說。", a:"佚名"},
+    {q:"不努力的時光，也是你的人生。", a:"佚名"},
+    {q:"放假需要被允許嗎？不需要。", a:"佚名"},
+    {q:"耍廢一天，世界依然轉動。", a:"佚名"},
+    {q:"什麼都不做，是最高級的活著。", a:"佚名"},
+    {q:"你的存在，不需要被證明。", a:"佚名"},
+  ],
+  procrastinate: [
+    {q:"開始永遠是最難的，但也只難一次。", a:"佚名"},
+    {q:"你不是做不到，你只是還沒開始。", a:"佚名"},
+    {q:"五分鐘，只做五分鐘。", a:"行為心理學・五分鐘法則"},
+    {q:"完成比完美重要。", a:"雪柔・桑德伯格"},
+    {q:"先做爛，再做好。", a:"佚名"},
+    {q:"你拖的不是事情，是面對它的勇氣。", a:"佚名"},
+    {q:"動起來，才會有動力。", a:"行為科學"},
+    {q:"等你準備好的那天，永遠不會來。", a:"拿破崙・希爾"},
+    {q:"做就對了。", a:"Nike"},
+    {q:"先寫第一個字，後面就會出來。", a:"佚名"},
+    {q:"拖延的本質是恐懼，不是懶。", a:"心理學常識"},
+    {q:"你怕的不是失敗，是面對自己的不完美。", a:"佚名"},
+    {q:"完成今天的小事，比想像未來的大事重要。", a:"佚名"},
+    {q:"未來的你會感謝現在開始的你。", a:"佚名"},
+    {q:"別等到有空，動手才會有空。", a:"佚名"},
+    {q:"想做的事，就現在做。", a:"佚名"},
+    {q:"今天可以的事，就不要拖到明天。", a:"班傑明・富蘭克林"},
+    {q:"行動會殺死焦慮。", a:"佚名"},
+    {q:"做完一件事，比想完一百件事有意義。", a:"佚名"},
+    {q:"你怕做不好，所以乾脆不做——這是最大的浪費。", a:"佚名"},
+    {q:"先求有，再求好。", a:"工程師金句"},
+    {q:"打開檔案，已經贏一半了。", a:"佚名"},
+    {q:"今天的進度不必很多，但必須有。", a:"佚名"},
+    {q:"拖延一天，焦慮三天。", a:"佚名"},
+    {q:"動筆之前都最痛苦，動筆之後都還好。", a:"佚名"},
+    {q:"你想做的事，配得上你開始。", a:"佚名"},
+    {q:"今天就是「以後」。", a:"佚名"},
+    {q:"想做就現在，現在就是最好的時機。", a:"佚名"},
+    {q:"未來不是用想的，是用做的。", a:"佚名"},
+    {q:"放下手機，打開檔案。", a:"佚名"},
+    {q:"做不好沒關係，做了才知道。", a:"佚名"},
+    {q:"你會後悔的不是做不好，是沒做。", a:"傑夫・貝佐斯"},
+    {q:"先求完成，再談意義。", a:"佚名"},
+    {q:"做一頁，比想十頁有用。", a:"佚名"},
+    {q:"別讓「等等」變成「來不及」。", a:"佚名"},
+    {q:"開始之後，難度會減半。", a:"佚名"},
+    {q:"你不會等到有靈感，你會等到截止日。", a:"佚名"},
+    {q:"先動，思路自然會跟上。", a:"佚名"},
+    {q:"半成品也比沒成品好。", a:"佚名"},
+    {q:"承認吧，你只是怕。", a:"佚名"},
+    {q:"動了就好，動了就好，動了就好。", a:"佚名"},
+    {q:"完美主義是拖延症的好朋友。", a:"佚名"},
+    {q:"先寫垃圾稿，再來精修。", a:"安・拉莫特《關於寫作》"},
+    {q:"未來的你正在等現在的你動手。", a:"佚名"},
+    {q:"做一點，就比沒做好。", a:"佚名"},
+    {q:"焦慮是想出來的，平靜是做出來的。", a:"佚名"},
+    {q:"你只是還沒開始，不是做不到。", a:"佚名"},
+    {q:"想得太多，是動得太少。", a:"佚名"},
+    {q:"打開那個檔案，就贏了。", a:"佚名"},
+    {q:"開始的瞬間，拖延就死了。", a:"佚名"},
+  ],
+  heartbreak: [
+    {q:"愛過的痕跡，是你曾經完整愛過的證據。", a:"佚名"},
+    {q:"離開錯的人，才有空間給對的人。", a:"佚名"},
+    {q:"不是你不夠好，是不適合。", a:"佚名"},
+    {q:"哭出來，比憋著健康。", a:"心理學常識"},
+    {q:"時間不會治癒，但會讓你長出新的部分。", a:"佚名"},
+    {q:"你比你想的更值得被愛。", a:"佚名"},
+    {q:"失戀不是世界末日，是世界提前重啟。", a:"佚名"},
+    {q:"那個不愛你的人，不是你的全部。", a:"佚名"},
+    {q:"你失去的是一個人，不是愛的能力。", a:"佚名"},
+    {q:"想念是允許的，回頭不是必要的。", a:"佚名"},
+    {q:"你會好的，只是不是今天。", a:"佚名"},
+    {q:"被討厭、被離開，都不是你的錯。", a:"佚名"},
+    {q:"真正屬於你的，不會輕易離開。", a:"佚名"},
+    {q:"愛的反義詞不是恨，是冷漠。", a:"埃利・維瑟爾"},
+    {q:"你值得一個不必委屈的關係。", a:"佚名"},
+    {q:"分手後的孤獨，比相愛時的寂寞輕。", a:"佚名"},
+    {q:"對的人不會讓你猜。", a:"佚名"},
+    {q:"愛自己，是這段傷後最重要的功課。", a:"佚名"},
+    {q:"不必為了不愛你的人解釋你的好。", a:"佚名"},
+    {q:"今天的眼淚，是明天的療癒。", a:"佚名"},
+    {q:"你失去的，是不適合你的人。", a:"佚名"},
+    {q:"心碎可以，但別把自己也碎掉。", a:"佚名"},
+    {q:"你會在某個瞬間突然不痛——那一天會來的。", a:"佚名"},
+    {q:"愛而不得，也是愛過。", a:"佚名"},
+    {q:"別追一個轉身的人。", a:"佚名"},
+    {q:"放下不是忘記，是不再執著。", a:"佚名"},
+    {q:"你比那段感情大很多。", a:"佚名"},
+    {q:"那個不對的人，是來教你什麼是不要。", a:"佚名"},
+    {q:"傷口會結痂，但你會長得更厚。", a:"佚名"},
+    {q:"愛情是人生的一部分，不是全部。", a:"佚名"},
+    {q:"你失去他，但找回了你自己。", a:"佚名"},
+    {q:"沒有誰是不能失去的，包括他。", a:"佚名"},
+    {q:"哭完了，記得吃飯。", a:"佚名"},
+    {q:"不是每段關係都要有結果。", a:"佚名"},
+    {q:"你不必馬上原諒，慢慢來。", a:"佚名"},
+    {q:"那個人走了，你還在——這就是奇蹟。", a:"佚名"},
+    {q:"分手的痛，是你愛過的證明。", a:"佚名"},
+    {q:"別在離開你的人身上找答案。", a:"佚名"},
+    {q:"愛自己這件事，永遠不嫌晚。", a:"佚名"},
+    {q:"你會找到一個讓你放心的人。", a:"佚名"},
+    {q:"今晚的眼淚，明早會變成力量。", a:"佚名"},
+    {q:"你不是備胎，你是主角。", a:"佚名"},
+    {q:"不愛了就是不愛了，不必找理由。", a:"佚名"},
+    {q:"離別教會你的，比相愛更多。", a:"佚名"},
+    {q:"你值得一個不會讓你哭的人。", a:"佚名"},
+    {q:"心碎之後，你會重組成更好的版本。", a:"佚名"},
+    {q:"愛過就好，不必擁有。", a:"張愛玲意譯"},
+    {q:"今天的你，比昨天勇敢。", a:"佚名"},
+    {q:"沒有人值得你哭一輩子。", a:"佚名"},
+    {q:"你的心會再次跳動。", a:"佚名"},
+  ],
+  work: [
+    {q:"工作是工作，你是你。", a:"佚名"},
+    {q:"不爽就辭，但先存錢。", a:"佚名"},
+    {q:"你的價值不等於你的職稱。", a:"佚名"},
+    {q:"老闆討厭你，可能不是你的問題。", a:"佚名"},
+    {q:"今天撐過去，明天再決定。", a:"佚名"},
+    {q:"沒有不會結束的會議。", a:"佚名"},
+    {q:"加班不是榮耀，是制度問題。", a:"佚名"},
+    {q:"換工作不丟臉，留下來受苦才是。", a:"佚名"},
+    {q:"工作只是人生的一部分。", a:"佚名"},
+    {q:"做好你份內的事，其他不關你的事。", a:"佚名"},
+    {q:"職場不是你家，不必把它扛在身上。", a:"佚名"},
+    {q:"你不是公司的，你是自己的。", a:"佚名"},
+    {q:"領多少錢，做多少事。", a:"佚名"},
+    {q:"忍耐有極限，自由沒有。", a:"佚名"},
+    {q:"被罵不等於做錯，可能只是上司心情差。", a:"佚名"},
+    {q:"離職前先準備好，準備好就大膽走。", a:"佚名"},
+    {q:"職場上沒有真朋友，但有真同事。", a:"佚名"},
+    {q:"你的健康比 KPI 重要。", a:"佚名"},
+    {q:"不要為一份不愛你的工作賣命。", a:"佚名"},
+    {q:"你可以慢慢來，但不能停下來。", a:"佚名"},
+    {q:"工作不開心，就換一個。", a:"佚名"},
+    {q:"討厭的同事，等你離職就消失了。", a:"佚名"},
+    {q:"你不必在 30 歲前找到天職。", a:"佚名"},
+    {q:"穩定不是唯一的選項。", a:"佚名"},
+    {q:"離開舒適圈，是長大的必經之路。", a:"佚名"},
+    {q:"做你害怕的事，恐懼會消失。", a:"愛蓮娜・羅斯福"},
+    {q:"職場霸凌不是你的錯。", a:"佚名"},
+    {q:"先求生存，再談理想。", a:"佚名"},
+    {q:"今天的崩潰，是明天的訓練。", a:"佚名"},
+    {q:"你的時間值錢，別便宜賣。", a:"佚名"},
+    {q:"沒有什麼工作值得你失眠一週。", a:"佚名"},
+    {q:"老闆的話聽 60% 就好。", a:"佚名"},
+    {q:"被開除不是世界末日，是新世界開始。", a:"佚名"},
+    {q:"你比這份工作大很多。", a:"佚名"},
+    {q:"工作做不完，永遠做不完。", a:"佚名"},
+    {q:"下班是基本人權。", a:"佚名"},
+    {q:"沒人有資格糟蹋你的努力。", a:"佚名"},
+    {q:"你可以不喜歡，但要負責。", a:"佚名"},
+    {q:"不要把工作當生活，會輸光。", a:"佚名"},
+    {q:"職場是戰場，不是友誼大會。", a:"佚名"},
+    {q:"努力到值得，再離開也不晚。", a:"佚名"},
+    {q:"別把同事當家人，他們不是。", a:"佚名"},
+    {q:"今天的你，比剛入職時強多了。", a:"佚名"},
+    {q:"忙不是榮耀，是失敗的計畫。", a:"提姆・費里斯"},
+    {q:"工作崩潰沒關係，先吃個飯再說。", a:"佚名"},
+    {q:"你不必對所有專案都熱情。", a:"佚名"},
+    {q:"如果工作讓你生病，那就是錯的工作。", a:"佚名"},
+    {q:"離職信寫好放抽屜，會比較安心。", a:"佚名"},
+    {q:"老闆不會記得你的加班，但你會。", a:"佚名"},
+    {q:"你的職涯是長跑，不是短跑。", a:"佚名"},
+  ],
+  doubt: [
+    {q:"你不是不夠好，你只是還沒看到自己有多好。", a:"佚名"},
+    {q:"你比你想的更強。", a:"克里斯多福・羅賓《小熊維尼》"},
+    {q:"懷疑自己，是成長的副作用。", a:"佚名"},
+    {q:"每個人都覺得自己不夠，這很正常。", a:"佚名"},
+    {q:"你的存在本身就是答案。", a:"佚名"},
+    {q:"你不必活成別人眼中的樣子。", a:"佚名"},
+    {q:"比較是自卑的開始。", a:"佚名"},
+    {q:"你已經走得比你以為的遠。", a:"佚名"},
+    {q:"自我懷疑不是真相，是情緒。", a:"佚名"},
+    {q:"沒有人是 100 分，包括那個你羨慕的人。", a:"佚名"},
+    {q:"今天的你，比昨天進步一點點就夠了。", a:"佚名"},
+    {q:"你的速度，不必跟別人一樣。", a:"佚名"},
+    {q:"別用別人的標準量自己。", a:"佚名"},
+    {q:"你以為你不夠，其實你已經足夠。", a:"佚名"},
+    {q:"自我懷疑時，先睡一覺。", a:"佚名"},
+    {q:"你值得擁有現在的一切。", a:"佚名"},
+    {q:"沒人天生就會，包括看起來很厲害的人。", a:"佚名"},
+    {q:"冒名頂替症候群，是優秀者的通病。", a:"心理學常識"},
+    {q:"你比想像中能扛。", a:"佚名"},
+    {q:"放過自己，是給自己最大的禮物。", a:"佚名"},
+    {q:"你不必證明什麼，只要好好活著。", a:"佚名"},
+    {q:"你的努力，別人不會看見，你會。", a:"佚名"},
+    {q:"自卑是高估了別人，低估了自己。", a:"佚名"},
+    {q:"你已經很棒了，請相信。", a:"佚名"},
+    {q:"當你懷疑自己，就回頭看你走過的路。", a:"佚名"},
+    {q:"今天的你，是過去所有努力的總和。", a:"佚名"},
+    {q:"你不孤單，所有厲害的人都懷疑過自己。", a:"佚名"},
+    {q:"別讓焦慮告訴你，你是誰。", a:"佚名"},
+    {q:"你比這份焦慮大很多。", a:"佚名"},
+    {q:"請對自己溫柔一點。", a:"佚名"},
+    {q:"你的價值，不需要被誰肯定。", a:"佚名"},
+    {q:"沒有人天生勇敢，是練出來的。", a:"佚名"},
+    {q:"你已經做得很好了。", a:"佚名"},
+    {q:"自我懷疑會過去的，請記得。", a:"佚名"},
+    {q:"你比你想像的更被愛。", a:"佚名"},
+    {q:"別讓壞心情代替你做決定。", a:"佚名"},
+    {q:"你只是累了，不是不夠好。", a:"佚名"},
+    {q:"被討厭是自由，被喜歡才累。", a:"岸見一郎《被討厭的勇氣》"},
+    {q:"你不必成為誰，做自己就好。", a:"佚名"},
+    {q:"你的不完美，是你最迷人的地方。", a:"佚名"},
+    {q:"今天就允許自己當一個普通人。", a:"佚名"},
+    {q:"自我懷疑是你想變更好的證明。", a:"佚名"},
+    {q:"你比鏡子裡看到的更美。", a:"佚名"},
+    {q:"別讓自卑剝奪你的可能性。", a:"佚名"},
+    {q:"你已經夠了，真的。", a:"佚名"},
+    {q:"請相信你值得。", a:"佚名"},
+    {q:"你以為你不行，但你正在做。", a:"佚名"},
+    {q:"你比你想像的勇敢。", a:"克里斯多福・羅賓《小熊維尼》"},
+    {q:"你不是不夠，是太苛求自己。", a:"佚名"},
+    {q:"今天就放過自己一次。", a:"佚名"},
+  ],
+  creative: [
+    {q:"靈感不是等來的，是寫出來的。", a:"佚名"},
+    {q:"先寫垃圾稿，後面再修。", a:"安・拉莫特《關於寫作》"},
+    {q:"沒有人第一次就寫得好。", a:"佚名"},
+    {q:"卡關是創作的一部分。", a:"佚名"},
+    {q:"今天寫不出來，就讀別人的。", a:"佚名"},
+    {q:"創作是長期戰，不是衝刺。", a:"佚名"},
+    {q:"完成比完美更重要。", a:"佚名"},
+    {q:"靈感會在你動手之後出現。", a:"佚名"},
+    {q:"沒有什麼想法是太爛的，先寫下來再說。", a:"佚名"},
+    {q:"你不是江郎才盡，你只是累了。", a:"佚名"},
+    {q:"先求量，再求質。", a:"佚名"},
+    {q:"創作不是天賦，是肌肉。", a:"佚名"},
+    {q:"模仿是學習的開始，不是抄襲。", a:"佚名"},
+    {q:"今天寫一句，比一個月不寫好。", a:"佚名"},
+    {q:"你的創作，不必一開始就感動所有人。", a:"佚名"},
+    {q:"創作低谷會過去的。", a:"佚名"},
+    {q:"垃圾稿是好稿的必經之路。", a:"佚名"},
+    {q:"先寫，再說好不好。", a:"佚名"},
+    {q:"你不是寫不好，是太怕寫不好。", a:"佚名"},
+    {q:"作品是練出來的，不是想出來的。", a:"佚名"},
+    {q:"創作的對手，是昨天的自己。", a:"佚名"},
+    {q:"作品出爐前，誰都覺得自己是廢物。", a:"佚名"},
+    {q:"先建構，再批評。", a:"佚名"},
+    {q:"你以為你江郎才盡，其實只是需要休息。", a:"佚名"},
+    {q:"創作不必每天高產。", a:"佚名"},
+    {q:"卡住就走出去散步。", a:"佚名"},
+    {q:"靈感愛逃跑，紀律才是你的朋友。", a:"佚名"},
+    {q:"你正在做的事，比你想像的更有價值。", a:"佚名"},
+    {q:"先把屁股黏在椅子上。", a:"佚名"},
+    {q:"靈感是工作出來的副產品。", a:"史蒂芬・金《談寫作》"},
+    {q:"沒有什麼題材是被寫盡的。", a:"佚名"},
+    {q:"你的故事，只有你能說。", a:"佚名"},
+    {q:"今天的爛稿，是明天好稿的地基。", a:"佚名"},
+    {q:"創作就是失敗一千次後，被看見一次。", a:"佚名"},
+    {q:"別等狀態好，狀態好的時候你已經在寫了。", a:"佚名"},
+    {q:"你寫得不好，是因為你還在學。", a:"佚名"},
+    {q:"動手了，宇宙會幫你。", a:"佚名"},
+    {q:"作品越多，運氣越多。", a:"佚名"},
+    {q:"創作的核心是堅持，不是天份。", a:"佚名"},
+    {q:"先放出來，再說好壞。", a:"佚名"},
+    {q:"今天交出半成品，比交不出完美品好。", a:"佚名"},
+    {q:"你的東西沒人看？沒關係，繼續做。", a:"佚名"},
+    {q:"創作是一個人的事。", a:"佚名"},
+    {q:"卡關時，回頭看你走過的東西。", a:"佚名"},
+    {q:"今天就寫一行，明天再寫一行。", a:"佚名"},
+    {q:"創作沒有捷徑，只有累積。", a:"佚名"},
+    {q:"先做完，再來談意義。", a:"佚名"},
+    {q:"靈感是給準備好的人。", a:"巴斯德意譯"},
+    {q:"今天的你，比沒動筆的你勇敢。", a:"佚名"},
+    {q:"作品沒有終點，只有發布。", a:"佚名"},
+  ],
+  lost: [
+    {q:"世界會為認真生活的人讓路。", a:"拉爾夫・沃爾多・愛默生意譯"},
+    {q:"你不必現在就知道答案。", a:"佚名"},
+    {q:"迷路也是路。", a:"佚名"},
+    {q:"沒有人是一生下來就知道要去哪裡。", a:"佚名"},
+    {q:"你只要走，路會出現。", a:"佚名"},
+    {q:"有些路，是走著走著才看清楚的。", a:"佚名"},
+    {q:"迷茫是成長的中場休息。", a:"佚名"},
+    {q:"不確定，是人生的常態。", a:"佚名"},
+    {q:"你不必在 30 歲前找到使命。", a:"佚名"},
+    {q:"走慢一點沒關係，別停就好。", a:"佚名"},
+    {q:"今天不知道，不代表永遠不知道。", a:"佚名"},
+    {q:"你會找到答案的，只是還沒到時候。", a:"佚名"},
+    {q:"先走，再決定方向。", a:"佚名"},
+    {q:"迷路的人，不一定是輸的人。", a:"J.R.R. 托爾金《魔戒》意譯"},
+    {q:"你以為的繞路，可能是捷徑。", a:"佚名"},
+    {q:"沒有計畫，也是一種計畫。", a:"佚名"},
+    {q:"放心走，宇宙會接住你。", a:"佚名"},
+    {q:"你已經在路上了。", a:"佚名"},
+    {q:"答案會在某個轉角等你。", a:"佚名"},
+    {q:"先過好今天，明天再說。", a:"佚名"},
+    {q:"人生不是直線，是螺旋。", a:"佚名"},
+    {q:"迷茫的時候，先吃飯睡覺。", a:"佚名"},
+    {q:"你會在某天突然明白。", a:"佚名"},
+    {q:"沒有什麼是來不及的。", a:"佚名"},
+    {q:"30 歲不必找到答案，40 歲也可以。", a:"佚名"},
+    {q:"走錯也比沒走好。", a:"佚名"},
+    {q:"你正在的迷茫，是因為你還在思考。", a:"佚名"},
+    {q:"沒有方向，就先做你喜歡的事。", a:"佚名"},
+    {q:"未來是用走的，不是用想的。", a:"佚名"},
+    {q:"今天的不確定，明天會變成故事。", a:"佚名"},
+    {q:"你不必跟誰一樣。", a:"佚名"},
+    {q:"路是走出來的，不是看出來的。", a:"佚名"},
+    {q:"先做你能做的，能做的就會慢慢變多。", a:"佚名"},
+    {q:"你不是在浪費時間，是在累積。", a:"佚名"},
+    {q:"答案藏在行動裡。", a:"佚名"},
+    {q:"今天就只做今天的事。", a:"佚名"},
+    {q:"迷茫是因為你太認真了。", a:"佚名"},
+    {q:"你正在的茫然，是長大的證據。", a:"佚名"},
+    {q:"不知道要做什麼，就先睡個好覺。", a:"佚名"},
+    {q:"沒有什麼決定是不能改的。", a:"佚名"},
+    {q:"先走一段，再回頭看。", a:"佚名"},
+    {q:"你的時間表，不必跟別人一樣。", a:"佚名"},
+    {q:"人生沒有正確答案。", a:"佚名"},
+    {q:"當下就是你的全部。", a:"佚名"},
+    {q:"你不孤單，所有人都迷茫過。", a:"佚名"},
+    {q:"今天的小事，是明天的大事。", a:"佚名"},
+    {q:"沒有目標也可以走，目標會在路上長出來。", a:"佚名"},
+    {q:"先把眼前做好，未來會自己找上你。", a:"佚名"},
+    {q:"你已經在前進，只是你還沒發現。", a:"佚名"},
+    {q:"走著走著，你就懂了。", a:"佚名"},
+  ],
+  restart: [
+    {q:"任何時候都可以重新開始。", a:"佚名"},
+    {q:"今天，是你餘生第一天。", a:"佚名"},
+    {q:"重新開始不丟臉，繼續錯下去才丟臉。", a:"佚名"},
+    {q:"你永遠不會太晚。", a:"佚名"},
+    {q:"一切都還來得及。", a:"佚名"},
+    {q:"從零開始，比死撐強。", a:"佚名"},
+    {q:"昨天的失敗，是今天的養分。", a:"佚名"},
+    {q:"今天就是新的一頁。", a:"佚名"},
+    {q:"你可以隨時改變方向。", a:"佚名"},
+    {q:"重來是勇氣，不是浪費。", a:"佚名"},
+    {q:"你會比上一次更好。", a:"佚名"},
+    {q:"30 歲開始學畫畫不晚，60 歲也不晚。", a:"佚名"},
+    {q:"今天不開始，明天還是今天的明天。", a:"佚名"},
+    {q:"從現在起，一切都會不一樣。", a:"佚名"},
+    {q:"你被打倒幾次不重要，站起來幾次才重要。", a:"佚名"},
+    {q:"摔過跤的人，更知道路怎麼走。", a:"佚名"},
+    {q:"今天的決定，會改變你的一年。", a:"佚名"},
+    {q:"你比上次的你，多了經驗。", a:"佚名"},
+    {q:"重來不是輸，是升級。", a:"佚名"},
+    {q:"放下過去，才有手抱住現在。", a:"佚名"},
+    {q:"你已經在新的起點上了。", a:"佚名"},
+    {q:"今天就先做一件小事。", a:"佚名"},
+    {q:"從零開始，不可恥。", a:"佚名"},
+    {q:"勇氣不是不害怕，是害怕還是做。", a:"納爾遜・曼德拉"},
+    {q:"今天起，當一個全新的人。", a:"佚名"},
+    {q:"沒有什麼是你不能放下的。", a:"佚名"},
+    {q:"重啟不是失敗，是進化。", a:"佚名"},
+    {q:"你會在新的起點，遇到新的自己。", a:"佚名"},
+    {q:"舊的不去，新的不來。", a:"俗諺"},
+    {q:"從今天起，你不必再扛過去。", a:"佚名"},
+    {q:"重新開始，才是真正的勇敢。", a:"佚名"},
+    {q:"你不必跟過去的自己道歉。", a:"佚名"},
+    {q:"今天，是你最年輕的一天。", a:"佚名"},
+    {q:"你會感謝今天決定重來的自己。", a:"佚名"},
+    {q:"放下不需要的，留下要的。", a:"佚名"},
+    {q:"你比想像中更能適應改變。", a:"佚名"},
+    {q:"今天的小決定，是明天的大不同。", a:"佚名"},
+    {q:"重來吧，這次不一樣。", a:"佚名"},
+    {q:"你還有很多時間。", a:"佚名"},
+    {q:"從現在起，做你想做的人。", a:"佚名"},
+    {q:"你的人生由你定義。", a:"佚名"},
+    {q:"再難，也會過去。", a:"佚名"},
+    {q:"放手是給自己機會。", a:"佚名"},
+    {q:"今天就把舊的丟掉。", a:"佚名"},
+    {q:"重新開始的人，是最勇敢的人。", a:"佚名"},
+    {q:"你不是失敗了，是經驗變多了。", a:"佚名"},
+    {q:"今天就先換一個習慣。", a:"佚名"},
+    {q:"沒有人規定你不能再來一次。", a:"佚名"},
+    {q:"從現在起，你只負責你自己。", a:"佚名"},
+    {q:"重新開始的勇氣，比原地不動更值得驕傲。", a:"佚名"},
+  ],
+  alone: [
+    {q:"獨處是高級的能力，不是孤單。", a:"佚名"},
+    {q:"一個人也可以很完整。", a:"佚名"},
+    {q:"你不必為了不孤單，留錯的人。", a:"佚名"},
+    {q:"獨處時，你才聽得到自己。", a:"佚名"},
+    {q:"一個人吃飯，沒什麼大不了。", a:"佚名"},
+    {q:"孤獨不是缺陷，是選擇。", a:"佚名"},
+    {q:"你跟自己相處的能力，決定了你的生活品質。", a:"佚名"},
+    {q:"沒有人陪，也可以過得很好。", a:"佚名"},
+    {q:"獨處讓你長大。", a:"佚名"},
+    {q:"一個人去旅行，是給自己最好的禮物。", a:"佚名"},
+    {q:"你不需要被理解，你需要理解自己。", a:"佚名"},
+    {q:"獨處不等於寂寞。", a:"佚名"},
+    {q:"享受一個人的時光，是成熟的開始。", a:"佚名"},
+    {q:"你最該愛的人，是你自己。", a:"佚名"},
+    {q:"一個人的時候，你最自由。", a:"佚名"},
+    {q:"獨處是給靈魂呼吸的時間。", a:"佚名"},
+    {q:"你不必有人陪才能快樂。", a:"佚名"},
+    {q:"自由的代價是孤獨，但值得。", a:"佚名"},
+    {q:"一個人也可以慶祝。", a:"佚名"},
+    {q:"獨處時最有創造力。", a:"佚名"},
+    {q:"你跟自己約會吧。", a:"佚名"},
+    {q:"沒有人懂你，沒關係，你懂自己就好。", a:"佚名"},
+    {q:"獨處是回家的路。", a:"佚名"},
+    {q:"一個人也是一種圓滿。", a:"佚名"},
+    {q:"與其勉強合群，不如自在獨處。", a:"佚名"},
+    {q:"你的孤獨，是別人沒進入的領域。", a:"里爾克意譯"},
+    {q:"一個人不是失敗，是選擇。", a:"佚名"},
+    {q:"獨處是奢侈品。", a:"佚名"},
+    {q:"享受寂靜，是高級的修行。", a:"佚名"},
+    {q:"一個人也可以很熱鬧。", a:"佚名"},
+    {q:"你最舒服的狀態，可能就是一個人。", a:"佚名"},
+    {q:"獨處是了解自己的開始。", a:"佚名"},
+    {q:"你不必為了不孤單而委屈。", a:"佚名"},
+    {q:"沒人陪你看電影，那就一個人去。", a:"佚名"},
+    {q:"獨處時的你，最真實。", a:"佚名"},
+    {q:"一個人吃晚餐，是一種儀式。", a:"佚名"},
+    {q:"你的世界，可以只有你。", a:"佚名"},
+    {q:"獨處是大人的特權。", a:"佚名"},
+    {q:"一個人睡覺，可以伸開手腳。", a:"佚名"},
+    {q:"你不必跟所有人合得來。", a:"佚名"},
+    {q:"獨處是充電，不是逃避。", a:"佚名"},
+    {q:"一個人去看海，是給自己的療癒。", a:"佚名"},
+    {q:"沒有人懂你的部分，就讓它留著。", a:"佚名"},
+    {q:"獨處讓你重新認識自己。", a:"佚名"},
+    {q:"一個人時，世界都是你的。", a:"佚名"},
+    {q:"享受孤獨，是自由的開始。", a:"梭羅意譯"},
+    {q:"你不必解釋為什麼一個人。", a:"佚名"},
+    {q:"獨處是給自己的禮物。", a:"佚名"},
+    {q:"一個人的時光，最值得珍惜。", a:"佚名"},
+    {q:"你跟自己，是一輩子的伴侶。", a:"佚名"},
+  ],
+  daily: [
+    {q:"今天是你餘生的第一天。", a:"佚名"},
+    {q:"早安，你又活過了昨天。", a:"佚名"},
+    {q:"今天會有好事發生。", a:"佚名"},
+    {q:"你值得一個美好的早晨。", a:"佚名"},
+    {q:"先吃早餐，再煩惱。", a:"佚名"},
+    {q:"今天的目標：好好活著。", a:"佚名"},
+    {q:"你比昨天更勇敢。", a:"佚名"},
+    {q:"今天的天空，是專屬於你的。", a:"佚名"},
+    {q:"早安，世界跟你問好。", a:"佚名"},
+    {q:"你已經贏過了昨天的自己。", a:"佚名"},
+    {q:"今天要溫柔對自己。", a:"佚名"},
+    {q:"今天就走一小步。", a:"佚名"},
+    {q:"你的存在，今天會讓某個人開心。", a:"佚名"},
+    {q:"今天先深呼吸。", a:"佚名"},
+    {q:"沒人比你更值得擁有今天。", a:"佚名"},
+    {q:"今天的努力，未來的你會謝謝你。", a:"佚名"},
+    {q:"你正在做的事，比你想的更有意義。", a:"佚名"},
+    {q:"今天先愛自己一點。", a:"佚名"},
+    {q:"早安，你今天看起來很好。", a:"佚名"},
+    {q:"今天就只專注一件事。", a:"佚名"},
+    {q:"你已經很厲害了。", a:"佚名"},
+    {q:"今天的你，正在創造明天。", a:"佚名"},
+    {q:"先笑一個。", a:"佚名"},
+    {q:"今天的小幸福，請記得收下。", a:"佚名"},
+    {q:"你比昨天更靠近你想成為的自己。", a:"佚名"},
+    {q:"今天的雨，會澆灌明天的花。", a:"佚名"},
+    {q:"早安，宇宙在你這邊。", a:"佚名"},
+    {q:"今天先做最重要的那件事。", a:"佚名"},
+    {q:"你今天的存在，本身就是禮物。", a:"佚名"},
+    {q:"今天不必完美。", a:"佚名"},
+    {q:"先喝水，再開始。", a:"佚名"},
+    {q:"今天的你，已經很努力。", a:"佚名"},
+    {q:"今天會比你想的好。", a:"佚名"},
+    {q:"早安，今天請對自己好一點。", a:"佚名"},
+    {q:"你值得擁有平靜的一天。", a:"佚名"},
+    {q:"今天的小勝利，請慶祝。", a:"佚名"},
+    {q:"你正在的這一天，會變成回憶。", a:"佚名"},
+    {q:"先深呼吸，再面對。", a:"佚名"},
+    {q:"今天的一切，都會過去的，包括好的。", a:"佚名"},
+    {q:"早安，請記得吃飯。", a:"佚名"},
+    {q:"你的笑容，今天會救人。", a:"佚名"},
+    {q:"今天先當個普通人。", a:"佚名"},
+    {q:"你不必每天都有產出。", a:"佚名"},
+    {q:"今天是你的。", a:"佚名"},
+    {q:"早安，請給自己一個擁抱。", a:"佚名"},
+    {q:"你比想像中更被需要。", a:"佚名"},
+    {q:"今天的進度條，從零開始。", a:"佚名"},
+    {q:"先做你想做的事，再做你該做的事。", a:"佚名"},
+    {q:"你會度過今天的，請相信。", a:"佚名"},
+    {q:"今天的你，請好好對待。", a:"佚名"},
+  ],
+};
+
+const CATEGORIES = [
+  {key:'laze',         emoji:'🛌', name:'想耍廢'},
+  {key:'procrastinate',emoji:'🔥', name:'拖延症發作'},
+  {key:'heartbreak',   emoji:'💔', name:'失戀期'},
+  {key:'work',         emoji:'💼', name:'工作崩潰'},
+  {key:'doubt',        emoji:'🌧', name:'自我懷疑'},
+  {key:'creative',     emoji:'🎨', name:'創作低谷'},
+  {key:'lost',         emoji:'🧭', name:'人生迷茫'},
+  {key:'restart',      emoji:'💪', name:'重新開始'},
+  {key:'alone',        emoji:'✨', name:'一個人也很好'},
+  {key:'daily',        emoji:'🌅', name:'每日打氣'},
+];
+
+// Build flat list with sequential numbering 001-500
+const ALL_QUOTES = [];
+let nCounter = 1;
+for(const cat of CATEGORIES){
+  for(const item of QUOTES[cat.key]){
+    ALL_QUOTES.push({...item, cat:cat.key, num:String(nCounter).padStart(3,'0')});
+    nCounter++;
+  }
+}
+
+const PROMPTS = [
+  '今天你想<strong>不廢</strong>在哪件事上？',
+  '今天最想做的<strong>一件事</strong>是？',
+  '今天要跟<strong>自己</strong>說什麼？',
+  '今天<strong>非做不可</strong>的事是？',
+  '今天的<strong>解藥</strong>是什麼？',
+  '今天比昨天<strong>多走一步</strong>的事是？',
+];
+
+// 🌿 院長的話 · 50 句
+const DIRECTOR = [
+  // 開場 / 歡迎 (01-10)
+  "歡迎來到拖延症急救室。",
+  "你又解鎖了，恭喜還活著。",
+  "進來坐，外面世界很吵。",
+  "沒事就來坐坐，不收掛號費。",
+  "院長今天值班，有症狀都可以聊。",
+  "院長剛起床，跟你一樣。",
+  "你看到這句，代表還沒放棄。",
+  "這裡是給不想求人的人開的醫院。",
+  "我也是病人，只是早住進來幾天。",
+  "院長今天為你開了一張床。",
+  // 自嘲 (11-20)
+  "院長做這個工具拖延了三週。",
+  "我也是常常自言自語的廢人。",
+  "院長昨天買了沒打算看的書。",
+  "這工具是我用來救自己的。",
+  "我也是看鎖屏才想起今天幹嘛。",
+  "院長從不假裝自己很強。",
+  "我把廢做成生意了，你說我廢嗎？",
+  "院長的人生也是邊崩潰邊往前。",
+  "處方箋我自己用最多。",
+  "院長剛剛又滑了 30 分鐘手機。",
+  // 鼓勵 (21-30)
+  "你願意打開這個工具，已經贏了。",
+  "解鎖 80 次想到我一次，就值了。",
+  "你以為在拖延，其實在儲存能量。",
+  "不必每天努力，活著就是進度。",
+  "寫一句話，比昨天多走一步。",
+  "院長相信你今天會選一件事不廢。",
+  "不是你不夠好，是世界太吵。",
+  "院長今天為你按了一個讚。",
+  "你看到這句，是今天的小幸運。",
+  "你已經比想像中走得更遠了。",
+  // 同理 (31-40)
+  "別怕，院長會接住你的。",
+  "崩潰沒事，先吃飯再說。",
+  "想哭就哭，院長有面紙。",
+  "別總是扛著，會閃到腰的。",
+  "沒有人 24 小時都很好。",
+  "站不起來，躺著就好。",
+  "你不必每天都是進度條。",
+  "先深呼吸三次。",
+  "慢慢來，比較快。",
+  "抬頭看看，太陽又出來了。",
+  // 輕推 (41-50)
+  "看完這句，先去做點什麼。",
+  "不必很好，起床就好。",
+  "你可以的，慢慢來。",
+  "管好今天的一件小事就好。",
+  "院長在這裡，你去那裡。",
+  "走一步是一步，沒事的。",
+  "該起床了，但不急。",
+  "寫一行字，比想一萬遍好。",
+  "不必是大事，先做小的。",
+  "院長時間很多，你慢慢來都可以。",
+];
+</script>
+
+<!-- ============ APP LOGIC ============ -->
+<script>
+const state = {
+  mode: 'bandage',
+  text: '',
+  selectedCat: null,
+  currentQuote: null,
+  currentDirector: null,
+  directorIdx: -1,
+  noteColor: '#9BAEA0',
+  noteColorName: 'sage',
+  fontFamily: "'Caveat', cursive",
+  fontName: 'caveat',
+  bg: 'cream',
+};
+
+const colors = [
+  {name:'classic', hex:'#FFE066', label:'經典黃'},
+  {name:'sage',    hex:'#9BAEA0', label:'霧灰綠'},
+  {name:'amber',   hex:'#F2A65A', label:'琥珀橘'},
+  {name:'pink',    hex:'#FFB8C5', label:'蜜桃粉'},
+  {name:'lilac',   hex:'#D4B5E8', label:'薰衣紫'},
+  {name:'cream',   hex:'#F5E6D3', label:'奶油白'},
+];
+
+const fonts = [
+  {name:'caveat',     family:"'Caveat', cursive",                    sample:'Aa', weight:'600'},
+  {name:'kalam',      family:"'Kalam', cursive",                     sample:'Aa', weight:'700'},
+  {name:'patrick',    family:"'Patrick Hand', cursive",              sample:'Aa', weight:'400'},
+  {name:'architects', family:"'Architects Daughter', cursive",       sample:'Aa', weight:'400'},
+  {name:'serif',      family:"'Instrument Serif', serif",            sample:'Aa', weight:'400'},
+  {name:'noto',       family:"'Noto Serif TC', serif",               sample:'字', weight:'500'},
+];
+
+const fontLabels = {
+  caveat:'灑脫', kalam:'粗筆', patrick:'工整',
+  architects:'建築師', serif:'復古', noto:'宋體'
+};
+
+const bgs = [
+  {name:'cream',   label:'奶油色', color:'#F5F1EA'},
+  {name:'sage',    label:'霧灰綠', color:'#A8B8AB'},
+  {name:'sky',     label:'霧藍灰', color:'#A8B8C5'},
+  {name:'dark',    label:'深褐色', color:'#1A1814'},
+  {name:'coffee',  label:'咖啡棕', color:'#3A2E26'},
+  {name:'ink',     label:'墨黑',   color:'#0F0F0F'},
+];
+
+// ============ INIT UI ============
+function initSwatches(){
+  document.getElementById('colorSwatches').innerHTML = colors.map(c=>`
+    <div class="swatch ${c.name===state.noteColorName?'active':''}"
+         style="background:${c.hex}"
+         data-color="${c.name}" data-hex="${c.hex}" title="${c.label}"
+         onclick="setColor('${c.name}','${c.hex}')"></div>
+  `).join('');
+}
+function initFonts(){
+  document.getElementById('fontButtons').innerHTML = fonts.map(f=>`
+    <button class="font-btn ${f.name===state.fontName?'active':''}"
+            data-font="${f.name}"
+            onclick="setFont('${f.name}', \`${f.family}\`)">
+      <div class="font-btn-name">${fontLabels[f.name]||f.name}</div>
+      <div class="font-btn-sample" style="font-family:${f.family};font-weight:${f.weight}">${f.sample}</div>
+    </button>
+  `).join('');
+}
+function initBgs(){
+  document.getElementById('bgButtons').innerHTML = bgs.map(b=>`
+    <button class="bg-btn ${b.name===state.bg?'active':''}"
+            data-bg="${b.name}" onclick="setBg('${b.name}')">${b.label}</button>
+  `).join('');
+}
+function initSymptoms(){
+  document.getElementById('symptomGrid').innerHTML = CATEGORIES.map(c=>`
+    <button class="symptom-btn" data-cat="${c.key}" onclick="selectSymptom('${c.key}')">
+      <span class="s-emoji">${c.emoji}</span>${c.name}
+    </button>
+  `).join('');
+}
+function initPrompt(){
+  // No longer needed - subtitle is now static
+}
+
+// ============ HANDLERS ============
+function setMode(m){
+  state.mode = m;
+  document.getElementById('modeBandage').classList.toggle('active', m==='bandage');
+  document.getElementById('modePrescription').classList.toggle('active', m==='prescription');
+  document.getElementById('modeDirector').classList.toggle('active', m==='director');
+  document.getElementById('bandagePanel').style.display = m==='bandage'?'block':'none';
+  document.getElementById('prescriptionPanel').style.display = m==='prescription'?'block':'none';
+  document.getElementById('directorPanel').style.display = m==='director'?'block':'none';
+  draw();
+}
+function setColor(name, hex){
+  state.noteColor = hex; state.noteColorName = name;
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('active', s.dataset.color===name));
+  draw();
+}
+function setFont(name, family){
+  state.fontName = name; state.fontFamily = family;
+  document.querySelectorAll('.font-btn').forEach(b=>b.classList.toggle('active', b.dataset.font===name));
+  draw();
+}
+function setBg(name){
+  state.bg = name;
+  document.querySelectorAll('.bg-btn').forEach(b=>b.classList.toggle('active', b.dataset.bg===name));
+  draw();
+}
+function updateText(){
+  const t = document.getElementById('noteText').value;
+  state.text = t;
+  document.getElementById('charCount').textContent = `${t.length} / 120`;
+  draw();
+}
+
+function selectSymptom(catKey){
+  state.selectedCat = catKey;
+  document.querySelectorAll('.symptom-btn').forEach(b=>b.classList.toggle('active', b.dataset.cat===catKey));
+  document.getElementById('quoteCard').style.display = 'block';
+  randomQuote();
+}
+
+function randomQuote(){
+  if(!state.selectedCat) return;
+  const pool = ALL_QUOTES.filter(x=>x.cat===state.selectedCat);
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  state.currentQuote = pick;
+
+  const display = document.getElementById('quoteDisplay');
+  display.innerHTML = `
+    <div class="quote-num">${pick.num}.</div>
+    <div class="quote-text">${pick.q}</div>
+    <div class="quote-author">— ${pick.a}</div>
+  `;
+  document.getElementById('quoteActions').style.display = 'grid';
+  draw();
+}
+
+function applyQuote(){
+  if(!state.currentQuote) return;
+  showToast('已套用到便利貼 🩹');
+  // Scroll to preview
+  document.querySelector('.preview-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+  draw();
+}
+
+function randomDirector(){
+  // Pick a different one than current
+  let idx;
+  do {
+    idx = Math.floor(Math.random()*DIRECTOR.length);
+  } while(idx === state.directorIdx && DIRECTOR.length > 1);
+  state.directorIdx = idx;
+  state.currentDirector = DIRECTOR[idx];
+
+  const num = String(idx + 1).padStart(3, '0');
+  document.getElementById('directorDisplay').innerHTML = `
+    <div class="quote-num">${num}.</div>
+    <div class="quote-text">${state.currentDirector}</div>
+    <div class="quote-author">— 院長</div>
+  `;
+  draw();
+}
+
+function applyDirector(){
+  if(!state.currentDirector){
+    showToast('先抽一句吧 🌿');
+    return;
+  }
+  showToast('院長的話送到了 🌿');
+  document.querySelector('.preview-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+  draw();
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+// ============ CANVAS ============
+const canvas = document.getElementById('wallpaperCanvas');
+const ctx = canvas.getContext('2d');
+
+function drawWallpaper(targetCtx, w, h, isDownload=false){
+  // Background
+  const bgInfo = bgs.find(b=>b.name===state.bg);
+  targetCtx.fillStyle = bgInfo.color;
+  targetCtx.fillRect(0, 0, w, h);
+
+  // Subtle texture
+  if(state.bg === 'cream' || state.bg === 'sage' || state.bg === 'sky'){
+    targetCtx.save();
+    targetCtx.globalAlpha = 0.04;
+    for(let i=0; i<w*h/250; i++){
+      targetCtx.fillStyle = '#000';
+      targetCtx.fillRect(Math.random()*w, Math.random()*h, 1, 1);
+    }
+    targetCtx.restore();
+  }
+
+  // Note dimensions
+  const noteW = w * 0.82;
+  const noteH = ((state.mode === 'prescription' && state.currentQuote) || (state.mode === 'director' && state.currentDirector)) ? noteW * 1.15 : noteW * 1.0;
+  const noteX = (w - noteW) / 2;
+  const noteY = (h - noteH) / 2 - h*0.04;
+
+  targetCtx.save();
+  targetCtx.translate(noteX + noteW/2, noteY + noteH/2);
+  targetCtx.rotate(-0.012);
+  targetCtx.translate(-noteW/2, -noteH/2);
+
+  // Shadow
+  targetCtx.shadowColor = 'rgba(0,0,0,0.35)';
+  targetCtx.shadowBlur = w * 0.05;
+  targetCtx.shadowOffsetY = w * 0.02;
+
+  // Note paper
+  targetCtx.fillStyle = state.noteColor;
+  targetCtx.fillRect(0, 0, noteW, noteH);
+
+  targetCtx.shadowColor = 'transparent';
+  targetCtx.shadowBlur = 0;
+  targetCtx.shadowOffsetY = 0;
+
+  // Inner gradient
+  const grad = targetCtx.createLinearGradient(0, 0, 0, noteH);
+  grad.addColorStop(0, 'rgba(0,0,0,0.04)');
+  grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, 'rgba(255,255,255,0.04)');
+  targetCtx.fillStyle = grad;
+  targetCtx.fillRect(0, 0, noteW, noteH);
+
+  // Paper grain
+  targetCtx.save();
+  targetCtx.globalAlpha = 0.04;
+  for(let i=0; i<noteW*noteH/350; i++){
+    targetCtx.fillStyle = Math.random()>0.5 ? '#000' : '#fff';
+    targetCtx.fillRect(Math.random()*noteW, Math.random()*noteH, 1, 1);
+  }
+  targetCtx.restore();
+
+  // ============ Render content based on mode ============
+  if(state.mode === 'prescription' && state.currentQuote){
+    drawPrescription(targetCtx, noteW, noteH, w);
+  } else if(state.mode === 'director' && state.currentDirector){
+    drawDirector(targetCtx, noteW, noteH, w);
+  } else {
+    drawBandage(targetCtx, noteW, noteH, w);
+  }
+
+  // Bottom date
+  targetCtx.fillStyle = 'rgba(0,0,0,0.32)';
+  targetCtx.font = `${w*0.018}px 'Geist Mono', monospace`;
+  targetCtx.textAlign = 'center';
+  const today = new Date();
+  const dateStr = `${today.getFullYear()} · ${String(today.getMonth()+1).padStart(2,'0')} · ${String(today.getDate()).padStart(2,'0')}`;
+  targetCtx.fillText(dateStr, noteW/2, noteH * 0.95);
+
+  targetCtx.restore();
+}
+
+function drawBandage(targetCtx, noteW, noteH, w){
+  const text = state.text || '今日事\n今日斃';
+  const isPlaceholder = !state.text;
+
+  // Header label
+  targetCtx.fillStyle = 'rgba(0,0,0,0.4)';
+  targetCtx.font = `${w*0.024}px 'Noto Serif TC', serif`;
+  targetCtx.textAlign = 'center';
+  targetCtx.textBaseline = 'top';
+  targetCtx.fillText('今日事今日斃', noteW/2, noteH * 0.1);
+
+  // Divider
+  targetCtx.strokeStyle = 'rgba(0,0,0,0.18)';
+  targetCtx.lineWidth = w * 0.003;
+  targetCtx.beginPath();
+  targetCtx.moveTo(noteW*0.25, noteH*0.16);
+  targetCtx.lineTo(noteW*0.75, noteH*0.16);
+  targetCtx.stroke();
+
+  // Main text — auto-fit, centered
+  const lines = text.split('\n').filter(l=>l.length>0);
+  const linesToRender = lines.length > 0 ? lines : [text];
+
+  // Available area
+  const maxTextWidth = noteW * 0.78;
+  const maxTextHeight = noteH * 0.62;
+
+  // Find best font size that fits all lines
+  let fontSize = noteW * 0.12;
+  let allWrapped = [];
+
+  while(fontSize > noteW * 0.05){
+    targetCtx.font = `${fontSize}px ${state.fontFamily}`;
+    allWrapped = linesToRender.map(line => wrapText(targetCtx, line, maxTextWidth));
+    const totalLines = allWrapped.reduce((s, w) => s + w.length, 0);
+    const lineHeight = fontSize * 1.4;
+    const totalHeight = lineHeight * totalLines + (linesToRender.length - 1) * fontSize * 0.4;
+    if(totalHeight < maxTextHeight) break;
+    fontSize *= 0.92;
+  }
+
+  // Render — all centered
+  targetCtx.fillStyle = isPlaceholder ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.85)';
+  targetCtx.font = `${fontSize}px ${state.fontFamily}`;
+  targetCtx.textBaseline = 'middle';
+  targetCtx.textAlign = 'center';
+
+  const lineHeight = fontSize * 1.4;
+  const itemGap = fontSize * 0.4;
+  const totalLines = allWrapped.reduce((s, wp) => s + wp.length, 0);
+  const totalHeight = lineHeight * totalLines + (linesToRender.length - 1) * itemGap;
+  const textCenter = noteH * 0.55;
+  let cursorY = textCenter - totalHeight/2 + lineHeight/2;
+
+  allWrapped.forEach((wrappedLines, lineIdx) => {
+    wrappedLines.forEach((wLine) => {
+      targetCtx.fillText(wLine, noteW/2, cursorY);
+      cursorY += lineHeight;
+    });
+    cursorY += itemGap;
+  });
+}
+
+function drawPrescription(targetCtx, noteW, noteH, w){
+  const quote = state.currentQuote;
+
+  // Big number on top-left
+  targetCtx.fillStyle = 'rgba(245,241,234,0.85)';
+  targetCtx.font = `italic ${w*0.13}px 'Instrument Serif', serif`;
+  targetCtx.textAlign = 'left';
+  targetCtx.textBaseline = 'top';
+  targetCtx.fillText(`${quote.num}.`, noteW * 0.1, noteH * 0.1);
+
+  // Main quote text
+  targetCtx.fillStyle = 'rgba(0,0,0,0.88)';
+  const quoteFontSize = Math.min(w * 0.045, noteH * 0.06);
+  targetCtx.font = `500 ${quoteFontSize}px 'Noto Serif TC', serif`;
+  targetCtx.textAlign = 'left';
+  targetCtx.textBaseline = 'top';
+
+  const wrappedQuote = wrapText(targetCtx, quote.q, noteW * 0.78);
+  const quoteLineHeight = quoteFontSize * 1.55;
+  let qY = noteH * 0.42;
+  wrappedQuote.forEach((line, i) => {
+    targetCtx.fillText(line, noteW * 0.12, qY + i * quoteLineHeight);
+  });
+
+  // Author
+  const lastLineY = qY + wrappedQuote.length * quoteLineHeight;
+  targetCtx.fillStyle = 'rgba(0,0,0,0.6)';
+  targetCtx.font = `400 ${quoteFontSize*0.7}px 'Noto Serif TC', serif`;
+  const authorY = lastLineY + quoteLineHeight * 0.3;
+  targetCtx.fillText(`— ${quote.a}`, noteW * 0.12, authorY);
+}
+
+function drawDirector(targetCtx, noteW, noteH, w){
+  const text = state.currentDirector;
+  const num = String(state.directorIdx + 1).padStart(3, '0');
+
+  // Big number on top-left
+  targetCtx.fillStyle = 'rgba(245,241,234,0.85)';
+  targetCtx.font = `italic ${w*0.13}px 'Instrument Serif', serif`;
+  targetCtx.textAlign = 'left';
+  targetCtx.textBaseline = 'top';
+  targetCtx.fillText(`${num}.`, noteW * 0.1, noteH * 0.1);
+
+  // Director label
+  targetCtx.fillStyle = 'rgba(0,0,0,0.45)';
+  targetCtx.font = `${w*0.022}px 'Noto Serif TC', serif`;
+  targetCtx.textAlign = 'left';
+  targetCtx.fillText('🌿 院長的話', noteW * 0.12, noteH * 0.32);
+
+  // Main text — auto-fit, vertical center
+  targetCtx.fillStyle = 'rgba(0,0,0,0.88)';
+  let fontSize = noteW * 0.075;
+  let wrapped = [];
+  while(fontSize > noteW * 0.04){
+    targetCtx.font = `500 ${fontSize}px 'Noto Serif TC', serif`;
+    wrapped = wrapText(targetCtx, text, noteW * 0.78);
+    if(wrapped.length <= 4) break;
+    fontSize *= 0.92;
+  }
+
+  targetCtx.font = `500 ${fontSize}px 'Noto Serif TC', serif`;
+  targetCtx.textAlign = 'left';
+  targetCtx.textBaseline = 'top';
+  const lineHeight = fontSize * 1.55;
+  const totalH = wrapped.length * lineHeight;
+  let qY = noteH * 0.5 - totalH/2;
+  wrapped.forEach((line, i) => {
+    targetCtx.fillText(line, noteW * 0.12, qY + i * lineHeight);
+  });
+
+  // Author
+  const lastLineY = qY + wrapped.length * lineHeight;
+  targetCtx.fillStyle = 'rgba(0,0,0,0.55)';
+  targetCtx.font = `400 ${fontSize*0.65}px 'Noto Serif TC', serif`;
+  targetCtx.fillText('— 院長', noteW * 0.12, lastLineY + lineHeight * 0.3);
+}
+
+function wrapText(c, text, maxWidth){
+  const lines = [];
+  let current = '';
+  for(let i=0; i<text.length; i++){
+    const test = current + text[i];
+    if(c.measureText(test).width > maxWidth && current.length > 0){
+      lines.push(current);
+      current = text[i];
+    } else {
+      current = test;
+    }
+  }
+  if(current) lines.push(current);
+  return lines;
+}
+
+function draw(){
+  drawWallpaper(ctx, canvas.width, canvas.height, false);
+}
+
+// ============ DOWNLOAD ============
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad detection
+}
+
+function downloadWallpaper(){
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = 1290;
+  exportCanvas.height = 2796;
+  const exportCtx = exportCanvas.getContext('2d');
+  drawWallpaper(exportCtx, exportCanvas.width, exportCanvas.height, true);
+
+  const dateStr = new Date().toISOString().slice(0,10);
+  const suffix = state.mode === 'prescription' && state.currentQuote
+    ? `quote-${state.currentQuote.num}`
+    : state.mode === 'director' && state.currentDirector
+    ? `director-${String(state.directorIdx+1).padStart(3,'0')}`
+    : 'note';
+  const filename = `kit-${suffix}-${dateStr}.png`;
+
+  // iOS: show modal with image - user long-press to save to photos
+  if(isIOS()){
+    const dataUrl = exportCanvas.toDataURL('image/png');
+    showIOSModal(dataUrl);
+    return;
+  }
+
+  // Default: regular download
+  exportCanvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('已下載 🩹 設成鎖屏吧');
+  }, 'image/png');
+}
+
+function showIOSModal(dataUrl){
+  // Remove existing modal if any
+  const existing = document.getElementById('iosModal');
+  if(existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'iosModal';
+  modal.style.cssText = `
+    position:fixed;inset:0;background:rgba(0,0,0,0.92);
+    z-index:1000;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:30px 20px;
+    overflow-y:auto;
+  `;
+  modal.innerHTML = `
+    <div style="color:#F5F1EA;font-family:'Noto Serif TC',serif;font-size:16px;text-align:center;margin-bottom:14px;line-height:1.6">
+      <strong>長按下面這張圖</strong><br>
+      <span style="font-size:13px;color:#8B8475">選「儲存到照片」就完成了</span>
+    </div>
+    <img src="${dataUrl}" style="max-width:88%;max-height:70vh;border-radius:12px;box-shadow:0 8px 30px rgba(232,155,63,0.3);" alt="桌布">
+    <button onclick="document.getElementById('iosModal').remove()" style="
+      margin-top:20px;background:#E89B3F;color:#1A1814;border:none;
+      padding:14px 30px;border-radius:30px;
+      font-family:'Geist Mono',monospace;font-size:12px;
+      font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;
+    ">完成 ✓</button>
+  `;
+  document.body.appendChild(modal);
+}
+
+// ============ PHONE TIME ============
+function updatePhoneTime(){
+  const now = new Date();
+  const days = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  const day = days[now.getDay()];
+  const dateStr = `${day} · ${now.getMonth()+1}月${now.getDate()}日`;
+  const h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('phoneDate').textContent = dateStr;
+  document.getElementById('phoneTime').textContent = `${h}:${m}`;
+}
+
+// ============ STARTUP ============
+window.addEventListener('load', () => {
+  initSwatches();
+  initFonts();
+  initBgs();
+  initSymptoms();
+  initPrompt();
+  // Update download button for iOS
+  if(isIOS()){
+    const btn = document.getElementById('downloadBtn');
+    if(btn) btn.innerHTML = '↓ 存到相簿';
+    const hint = document.querySelector('.download-hint');
+    if(hint) hint.textContent = '存好後，到照片設成鎖屏';
+  }
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(() => draw());
+  } else {
+    setTimeout(draw, 200);
+  }
+  updatePhoneTime();
+  setInterval(updatePhoneTime, 30000);
+});
+</script>
+</body>
+</html>
